@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rebuild all bilingual deliverables from versioned OOXML and HTML sources."""
 import argparse, base64, hashlib, json, pathlib, re, shutil, subprocess, tempfile, zipfile
-import editorial, publication
+import editorial, publication, history_ethics
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 SRC=ROOT/'sources'; OUT=ROOT/'San_Remigio'
 def asset(key):
@@ -29,6 +29,7 @@ def main():
                 assert z.testzip() is None
         else: raise ValueError(m['kind'])
         print(dest.relative_to(ROOT),flush=True)
+    history_ethics.apply(OUT)
     if not a.no_pdf:
         for f in sorted([*OUT.glob('*.pptx'),*OUT.glob('*.docx')]):
             dest=f.with_suffix('.pdf')

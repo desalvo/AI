@@ -20,4 +20,4 @@ Public-oriented material and advanced scientific and technical appendices. The I
 
 ## Build
 
-On Linux install Python 3, LibreOffice Writer and Impress, and Carlito, Caladea, DejaVu and Liberation fonts; run `python3 tools/build.py`. GitHub Actions rebuilds the documents when sources change. PDF rendering may vary with LibreOffice and installed fonts. Third-party images retain their individual credited rights; no blanket image licence is implied.
+On Linux install Python 3, LibreOffice Writer and Impress, and Carlito, Caladea, DejaVu and Liberation fonts; install `python-pptx==1.0.2`, `python-docx==1.2.0` and `Pillow==11.3.0` in a Python virtual environment, then run `python3 tools/build.py`. The build caches the CC0 documentary photograph of Leo XIV from Wikimedia Commons and verifies its SHA-256 on subsequent runs. GitHub Actions rebuilds the documents when sources change. PDF rendering may vary with LibreOffice and installed fonts. Third-party images retain their individual credited rights; no blanket image licence is implied.

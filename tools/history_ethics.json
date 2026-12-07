@@ -1,0 +1,230 @@
+{
+  "IT": {
+    "history": "1990–2017 | Le macchine imparano",
+    "ethics": "5. Modelli con protezioni ridotte",
+    "bio": "Biografia dell’autore",
+    "chapter5": "Modelli uncensored",
+    "sourceLabel": "Fonti",
+    "photoCredit": "Leone XIV a Madrid, giugno 2026. Aike 1942 / Wikimedia Commons, CC0 1.0.",
+    "ape": {
+      "title": "Nicola Cabibbo e il Gruppo APE di Roma",
+      "sub": "Dal calcolo parallelo alla simulazione cerebrale",
+      "bullets": [
+        "1984: Nicola Cabibbo promuove APE all’INFN; il gruppo sviluppa supercalcolatori per la cromodinamica quantistica.",
+        "APE, APE100, APEmille e apeNEXT anticipano architetture e interconnessioni essenziali per il calcolo intensivo moderno.",
+        "Dal 2016 APE Lab partecipa allo Human Brain Project con WaveScalES; DPSNN simula reti neurali impulsive distribuite.",
+        "Le attività proseguono nel quadro HBP–EBRAINS, anche con Cobrawap e strumenti per la neuroscienza computazionale."
+      ],
+      "flow": [
+        [
+          "1984 • APE",
+          "Calcolo parallelo per la fisica"
+        ],
+        [
+          "2016–2023 • HBP",
+          "WaveScalES e DPSNN"
+        ],
+        [
+          "EBRAINS",
+          "Cobrawap e neuroscienze"
+        ]
+      ],
+      "take": "Il calcolo parallelo è un fondamento infrastrutturale dell’AI moderna.",
+      "paragraphs": [
+        "Nel 1984, sotto la guida di Nicola Cabibbo, l’INFN avvia il progetto APE (Array Processor Experiment). Il gruppo romano, con Giorgio Parisi e numerosi ricercatori, progetta supercalcolatori specializzati per la cromodinamica quantistica su reticolo, cioè lo studio della forza forte fra particelle elementari. Le successive generazioni APE, APE100, APEmille e apeNEXT sviluppano il parallelismo, le interconnessioni a bassa latenza e la progettazione congiunta di hardware e software.",
+        "Questa linea di ricerca è preparatoria all’AI moderna: il calcolo parallelo permette di suddividere grandi operazioni matematiche fra molte unità di calcolo. È oggi una componente fondamentale per addestrare reti neurali di grandi dimensioni e per eseguire simulazioni complesse. APE non nasce come progetto di AI, né è l’unica origine del parallelismo; rappresenta un significativo contributo italiano alle sue basi computazionali.",
+        "La continuità scientifica è concreta. Dal 2016 APE Lab e INFN partecipano allo Human Brain Project attraverso WaveScalES, coordinato da Pier Stanislao Paolucci, per studiare attività corticali, sonno e apprendimento. Il simulatore DPSNN (Distributed Plastic Spiking Neural Network) usa architetture parallele per reti neurali impulsive. Nel quadro HBP–EBRAINS, Cobrawap integra strumenti di analisi delle onde cerebrali. Le competenze del gruppo APE confluiscono così nella ricerca neuroscientifica europea e nelle architetture bioispirate, senza che ciò implichi una fusione amministrativa dei tre progetti. [136–138]"
+      ],
+      "refs": [
+        136,
+        137,
+        138
+      ]
+    },
+    "pope": {
+      "title": "Magnifica Humanitas: custodire la persona",
+      "sub": "Leone XIV • 15 maggio 2026, promulgata il 25 maggio",
+      "bullets": [
+        "Dignità, libertà e coscienza della persona: le decisioni morali non si delegano alle macchine.",
+        "Responsabilità umana anche nella progettazione, verifica e governo dei sistemi.",
+        "Verità, educazione critica, privacy e tutela dei vulnerabili; contrasto alla manipolazione.",
+        "Lavoro dignitoso, equità, sostenibilità e cooperazione per la pace."
+      ],
+      "take": "Non basta valutare l’uso dell’AI: contano anche progettazione, controllo e fini.",
+      "paragraphs": [
+        "La prima enciclica di Leone XIV, Magnifica Humanitas, firmata il 15 maggio 2026 e promulgata il 25 maggio, riprende la tradizione sociale della Rerum novarum nel suo 135º anniversario. Le immagini bibliche di Babele e della ricostruzione delle mura di Gerusalemme invitano a distinguere una tecnologia orientata al dominio da una costruzione condivisa, al servizio delle persone.",
+        "L’AI può essere preziosa, ma non equivale alla persona. La dignità umana, la coscienza, la responsabilità e il discernimento non si possono ridurre a prestazioni computazionali. Occorre valutare non soltanto l’uso degli strumenti, ma anche le scelte incorporate nei sistemi e la concentrazione del potere sui dati e sulle infrastrutture. Trasparenza, supervisione, tutela della verità e possibilità di contestare le decisioni sono centrali.",
+        "Il documento richiama inoltre la protezione dei minori e delle persone vulnerabili, la formazione critica, il lavoro dignitoso, l’accesso equo ai benefici, la sostenibilità ambientale e la cooperazione per la pace. Nella prospettiva cristiana l’AI deve servire la persona, il bene comune e la cura del creato. [132–133]"
+      ],
+      "refs": [
+        132,
+        133
+      ]
+    },
+    "manifesto": {
+      "title": "Un centro europeo di ricerca per l’AI",
+      "sub": "Giorgio Parisi e Pierluigi Contucci • Bologna, 9 ottobre 2025",
+      "bullets": [
+        "Una proposta di ricerca fondamentale indipendente da interessi aziendali o politici, sostenuta da una petizione internazionale.",
+        "Risorse di calcolo condivise, interdisciplinarità, sicurezza ed efficienza energetica.",
+        "Governance trasparente, senza fini di lucro, finanziamenti diversificati e libertà di pubblicazione.",
+        "Strumenti aperti quando sicuri, accesso equo e cooperazione con industria e società."
+      ],
+      "flow": [
+        [
+          "Ricerca",
+          "Libertà scientifica"
+        ],
+        [
+          "Governance",
+          "Indipendenza"
+        ],
+        [
+          "Accesso",
+          "Beneficio per l’umanità"
+        ]
+      ],
+      "take": "Ridurre dipendenze e condizionamenti commerciali; l’AI al servizio del bene comune.",
+      "paragraphs": [
+        "Il 9 ottobre 2025 a Bologna, Giorgio Parisi e Pierluigi Contucci, insieme ad altri ricercatori internazionali, promuovono un manifesto per la creazione di un Centro Europeo di Ricerca sull’Intelligenza Artificiale. La petizione internazionale chiede alle istituzioni europee di sostenere la proposta, ripresa nel dibattito del 2026. È un progetto scientifico, non la descrizione di un centro già operativo.",
+        "I principi del manifesto comprendono ricerca fondamentale di lungo periodo, capitale umano interdisciplinare, infrastrutture di calcolo condivise, comprensione dei rischi, efficienza energetica, governance trasparente senza fini di lucro, finanziamenti diversificati, libertà di pubblicazione e cooperazione con il settore industriale. Promuovono l’accessibilità di strumenti e modelli quando compatibile con la sicurezza.",
+        "La rilevanza etica è evidente: sviluppare una capacità scientifica pubblica e indipendente può ridurre la dipendenza da pochi operatori commerciali e il rischio che interessi particolari condizionino le risposte o l’accesso alla conoscenza. La libertà della ricerca, la verificabilità e il beneficio per l’umanità sono obiettivi da tutelare attraverso regole e controlli concreti, non garanzie automatiche. [134–135]"
+      ],
+      "refs": [
+        134,
+        135
+      ]
+    }
+  },
+  "EN": {
+    "history": "1990–2017 | Machines learn",
+    "ethics": "5. Models with reduced safeguards",
+    "bio": "About the author",
+    "chapter5": "Uncensored models",
+    "sourceLabel": "Sources",
+    "photoCredit": "Leo XIV in Madrid, June 2026. Aike 1942 / Wikimedia Commons, CC0 1.0.",
+    "ape": {
+      "title": "Nicola Cabibbo and the Rome APE Group",
+      "sub": "From parallel computing to brain simulation",
+      "bullets": [
+        "1984: Nicola Cabibbo promotes APE at INFN; the group develops supercomputers for quantum chromodynamics.",
+        "APE, APE100, APEmille and apeNEXT anticipate architectures and interconnects essential to modern intensive computing.",
+        "From 2016 APE Lab joins the Human Brain Project through WaveScalES; DPSNN simulates distributed spiking neural networks.",
+        "Work continues within HBP–EBRAINS, including Cobrawap and computational neuroscience tools."
+      ],
+      "flow": [
+        [
+          "1984 • APE",
+          "Parallel computing for physics"
+        ],
+        [
+          "2016–2023 • HBP",
+          "WaveScalES and DPSNN"
+        ],
+        [
+          "EBRAINS",
+          "Cobrawap and neuroscience"
+        ]
+      ],
+      "take": "Parallel computing is an infrastructural foundation of modern AI.",
+      "paragraphs": [
+        "In 1984, under Nicola Cabibbo’s leadership, INFN launched APE (Array Processor Experiment). The Rome group, with Giorgio Parisi and many researchers, designed supercomputers specialised for lattice quantum chromodynamics, the study of the strong interaction between elementary particles. Successive APE, APE100, APEmille and apeNEXT generations advanced parallelism, low-latency interconnects and hardware–software co-design.",
+        "This research helped prepare the ground for modern AI: parallel computing distributes large mathematical operations across many processing units. It is now fundamental to large neural network training and complex simulations. APE did not begin as an AI project and is not the sole origin of parallelism; it represents an important Italian contribution to AI’s computational foundations.",
+        "The scientific continuity is concrete. From 2016, APE Lab and INFN participated in the Human Brain Project through WaveScalES, led by Pier Stanislao Paolucci, studying cortical activity, sleep and learning. The DPSNN (Distributed Plastic Spiking Neural Network) simulator uses parallel architectures for spiking neural networks. Within HBP–EBRAINS, Cobrawap integrates brain-wave analysis tools. APE expertise thus contributes to European neuroscience and bio-inspired computing, without implying an administrative merger of the three projects. [136–138]"
+      ],
+      "refs": [
+        136,
+        137,
+        138
+      ]
+    },
+    "pope": {
+      "title": "Magnifica Humanitas: safeguarding humanity",
+      "sub": "Leo XIV • 15 May 2026, promulgated 25 May",
+      "bullets": [
+        "Human dignity, freedom and conscience: moral decisions must not be delegated to machines.",
+        "Human accountability in the design, evaluation and governance of systems.",
+        "Truth, critical education, privacy and protection of vulnerable people; resist manipulation.",
+        "Dignified work, equity, sustainability and cooperation for peace."
+      ],
+      "take": "Assess not only how we use AI but also its design, control and purposes.",
+      "paragraphs": [
+        "Leo XIV’s first encyclical, Magnifica Humanitas, signed on 15 May 2026 and promulgated on 25 May, renews the social tradition of Rerum novarum on its 135th anniversary. The biblical images of Babel and rebuilding Jerusalem’s walls invite us to distinguish technology oriented towards domination from a shared undertaking in the service of people.",
+        "AI can be valuable, but it is not equivalent to a person. Human dignity, conscience, accountability and discernment cannot be reduced to computational performance. We must consider not only the use of tools but also choices embedded in systems and concentrated power over data and infrastructure. Transparency, oversight, safeguarding truth and the ability to contest decisions are central.",
+        "The document also calls for protecting children and vulnerable people, critical education, dignified work, equitable access to benefits, environmental sustainability and cooperation for peace. In the Christian perspective, AI must serve people, the common good and care for creation. [132–133]"
+      ],
+      "refs": [
+        132,
+        133
+      ]
+    },
+    "manifesto": {
+      "title": "A European AI research centre",
+      "sub": "Giorgio Parisi and Pierluigi Contucci • Bologna, 9 October 2025",
+      "bullets": [
+        "A proposal for fundamental research independent of corporate or political interests, backed by an international petition.",
+        "Shared computing resources, interdisciplinary research, safety and energy efficiency.",
+        "Transparent non-profit governance, diversified funding and freedom to publish.",
+        "Open tools when safe, equitable access and cooperation with industry and society."
+      ],
+      "flow": [
+        [
+          "Research",
+          "Scientific freedom"
+        ],
+        [
+          "Governance",
+          "Independence"
+        ],
+        [
+          "Access",
+          "Benefit for humanity"
+        ]
+      ],
+      "take": "Reduce dependencies and commercial influence; AI for the common good.",
+      "paragraphs": [
+        "On 9 October 2025 in Bologna, Giorgio Parisi and Pierluigi Contucci, together with other international researchers, promoted a manifesto for a European Research Center for Artificial Intelligence. An international petition asks European institutions to support the proposal, which continued to be discussed in 2026. It is a scientific proposal, not a description of an already operational centre.",
+        "The manifesto’s principles include long-term fundamental research, interdisciplinary human capital, shared computing infrastructure, understanding risks, energy efficiency, transparent non-profit governance, diversified funding, freedom to publish and cooperation with industry. They encourage accessible tools and models when compatible with safety.",
+        "The ethical significance is clear: an independent public capacity for AI research can reduce dependency on a few commercial providers and the risk that particular interests shape outputs or access to knowledge. Scientific freedom, verifiability and benefit for humanity are objectives to protect through concrete rules and oversight, not automatic guarantees. [134–135]"
+      ],
+      "refs": [
+        134,
+        135
+      ]
+    }
+  },
+  "refs": {
+    "132": [
+      "Leone XIV / Leo XIV — Magnifica Humanitas (15 May 2026)",
+      "https://www.vatican.va/content/leo-xiv/{lang}/encyclicals/documents/20260515-magnifica-humanitas.html"
+    ],
+    "133": [
+      "Leone XIV / Leo XIV — Promulgazione / Promulgation (25 May 2026)",
+      "https://www.vatican.va/content/leo-xiv/{lang}/speeches/2026/may/documents/20260525-presentazione-enciclica.html"
+    ],
+    "134": [
+      "Manifesto and international petition for a European AI research centre",
+      "https://www.change.org/p/a-manifesto-for-the-creation-of-a-european-center-for-ai"
+    ],
+    "135": [
+      "University of Bologna — European Centre for Artificial Intelligence Research",
+      "https://magazine.unibo.it/en/articles/envisioning-a-european-centre-for-artificial-intelligence-research"
+    ],
+    "136": [
+      "INFN — History of APE and Nicola Cabibbo (1981–1991)",
+      "https://storia.infn.it/1981-1991/"
+    ],
+    "137": [
+      "APE Lab — Human Brain Project, WaveScalES, DPSNN and Cobrawap",
+      "https://apegate.roma1.infn.it/?page_id=234"
+    ],
+    "138": [
+      "APE Lab — Research and EBRAINS activities",
+      "https://apegate.roma1.infn.it/"
+    ],
+    "139": [
+      "Aike 1942 — Papa León XIV.jpg, Wikimedia Commons, CC0 1.0",
+      "https://commons.wikimedia.org/wiki/File:Papa_Le%C3%B3n_XIV.jpg"
+    ]
+  }
+}
