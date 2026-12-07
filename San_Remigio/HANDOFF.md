@@ -1211,3 +1211,18 @@ Public distribution: https://desalvo.github.io/AI/ (IT: it.html). Canonical link
 ## Publication layout — author portrait
 
 Use the supplied authentic portrait only as a small cameo on the website, in article covers and final author biographies, and on the opening and final author slides. Preserve the aspect ratio. Target 64 CSS pixels wide on web/HTML; approximately 1.8 cm high in Word and 2 cm high in slides. Never enlarge the portrait into a main illustration. Keep all other images and scientific content unchanged.
+
+
+## Author biography — current responsibilities (2026-12-07)
+
+Italian master, as supplied by the author:
+- Coordinatore del Servizio Impianti Calcolo e Reti del Dipartimento di Fisica (INFN e Università di Roma Sapienza).
+- Direttore del Centro di Calcolo internazionale «Tier2» (WLCG), affiliato al Centro Nazionale di Ricerca in High Performance Computing, Big Data e Quantum Computing (ICSC).
+- Membro della Commissione nazionale Calcolo e Reti dell’INFN.
+
+English translation:
+- Coordinator of the Computing and Networking Facilities Service of the Department of Physics (INFN and Sapienza University of Rome).
+- Director of the international Tier-2 Computing Centre (WLCG), affiliated with the National Research Centre for High Performance Computing, Big Data and Quantum Computing (ICSC).
+- Member of the INFN National Computing and Networking Commission.
+
+Apply to the final author slide, final article biography and bilingual public website; preserve the compact portrait and existing biographical references. No change to the opening slide or scientific content.
