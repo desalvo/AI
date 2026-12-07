@@ -31,7 +31,26 @@ READER_META = (
     "Charts and diagrams come from the original graphical elements of the presentation; tables are editable.",
 )
 
+def caption_spacing(s):
+    """Preserve word boundaries when a slide title becomes a running caption."""
+    def word_caption(m):
+        p=m[0]
+        if '<w:pStyle w:val="Caption"' not in p:
+            return p
+        # A manual line break within a text run is a word separator, not deletion.
+        return re.sub(r'</w:t>\s*<w:br\s*/>\s*<w:t(?:\s[^>]*)?>', ' ', p)
+    def html_caption(m):
+        p=m[0]
+        p=re.sub(r'<br\s*/?>\s*', ' ', p, flags=re.I)
+        return p.replace('Intelligenzaartificiale','Intelligenza artificiale').replace('ArtificialIntelligence','Artificial intelligence')
+    s=PAR.sub(word_caption,s)
+    s=re.sub(r'<figcaption\b[^>]*>.*?</figcaption>',html_caption,s,flags=re.S|re.I)
+    # Match the English caption's ordinary sentence case in both formats.
+    s=s.replace('Figure 1 — Artificial Intelligence','Figure 1 — Artificial intelligence')
+    return s
+
 def clean_text(s):
+    s=caption_spacing(s)
     for sentence in READER_META:
         s=s.replace(sentence+' ', '').replace(sentence, '')
     replacements = {
