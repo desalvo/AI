@@ -1206,3 +1206,8 @@ Canonical repository: https://github.com/desalvo/AI/tree/main/San_Remigio. Stabl
 ## Publication and editorial update
 
 Public distribution: https://desalvo.github.io/AI/ (IT: it.html). Canonical links are rewritten in generated PPTX/DOCX/HTML and PDF exports. GitHub Actions stages and deploys a bilingual site after verification; repository owners must enable Pages with GitHub Actions in Settings → Pages. The article build normalizes captions, removes guarded redundant illustrations, keeps scientific references, and reduces unnecessary forced page breaks. The slides retain their content. Stable filenames are unchanged. GitHub is authoritative; Dropbox and Library hold recovery copies. Deployment and generated artifacts must be checked before declaring this update complete.
+
+
+## Publication layout — author portrait
+
+Use the supplied authentic portrait only as a small cameo on the website, in article covers and final author biographies, and on the opening and final author slides. Preserve the aspect ratio. Target 64 CSS pixels wide on web/HTML; approximately 1.8 cm high in Word and 2 cm high in slides. Never enlarge the portrait into a main illustration. Keep all other images and scientific content unchanged.
