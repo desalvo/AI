@@ -93,9 +93,10 @@ def slides(path,lang,b):
     prs=Presentation(path); d=J[lang]
     if len(prs.slides)!=136: raise ValueError('Unexpected base slide count')
     footer=next(t for t in slide_text(prs.slides[0]) if '10/12/2026' in t and 'alessandro.desalvo@' in t)
-    # Locate by title rather than relying on OOXML part names.
+    # Skip the cover and table of contents: their labels can repeat chapter titles.
+    # Still require exactly one matching slide in the actual presentation body.
     def find(title):
-        m=[i for i,s in enumerate(prs.slides) if title in slide_text(s)]
+        m=[i for i,s in enumerate(prs.slides) if i >= 2 and title in slide_text(s)]
         if len(m)!=1: raise ValueError('Slide anchor: '+title+' '+str(m))
         return m[0]
     for key,anchor in [('ape',d['history']),('pope',d['chapter5']),('manifesto',d['chapter5'])]:
