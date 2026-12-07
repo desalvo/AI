@@ -6,13 +6,15 @@ Incontro di San Remigio, 10 dicembre 2026. Alessandro De Salvo — Dirigente Tec
 
 Materiali divulgativi e approfondimenti tecnico-scientifici. Edizione italiana master.
 
+**Sito pubblico:** https://desalvo.github.io/AI/it.html (richiede l’attivazione iniziale di Pages).
+
 | Documento | Italiano | Inglese |
 |---|---|---|
-| PowerPoint | [IT](San_Remigio/San_Remigio_AI_IT.pptx) | [EN](San_Remigio/San_Remigio_AI_EN.pptx) |
-| Slide PDF | [IT](San_Remigio/San_Remigio_AI_IT.pdf) | [EN](San_Remigio/San_Remigio_AI_EN.pdf) |
-| Word | [IT](San_Remigio/San_Remigio_AI_Articolo_IT.docx) | [EN](San_Remigio/San_Remigio_AI_Articolo_EN.docx) |
-| Articolo PDF | [IT](San_Remigio/San_Remigio_AI_Articolo_IT.pdf) | [EN](San_Remigio/San_Remigio_AI_Articolo_EN.pdf) |
-| HTML | [IT](San_Remigio/San_Remigio_AI_Articolo_IT.html) | [EN](San_Remigio/San_Remigio_AI_Articolo_EN.html) |
+| PowerPoint | [IT](https://desalvo.github.io/AI/San_Remigio/San_Remigio_AI_IT.pptx) | [EN](https://desalvo.github.io/AI/San_Remigio/San_Remigio_AI_EN.pptx) |
+| Slide PDF | [IT](https://desalvo.github.io/AI/San_Remigio/San_Remigio_AI_IT.pdf) | [EN](https://desalvo.github.io/AI/San_Remigio/San_Remigio_AI_EN.pdf) |
+| Word | [IT](https://desalvo.github.io/AI/San_Remigio/San_Remigio_AI_Articolo_IT.docx) | [EN](https://desalvo.github.io/AI/San_Remigio/San_Remigio_AI_Articolo_EN.docx) |
+| Articolo PDF | [IT](https://desalvo.github.io/AI/San_Remigio/San_Remigio_AI_Articolo_IT.pdf) | [EN](https://desalvo.github.io/AI/San_Remigio/San_Remigio_AI_Articolo_EN.pdf) |
+| HTML | [IT](https://desalvo.github.io/AI/San_Remigio/San_Remigio_AI_Articolo_IT.html) | [EN](https://desalvo.github.io/AI/San_Remigio/San_Remigio_AI_Articolo_EN.html) |
 
 [Handoff](San_Remigio/HANDOFF.md)
 

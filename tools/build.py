@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Rebuild all bilingual deliverables from versioned OOXML and HTML sources."""
 import argparse, base64, hashlib, json, pathlib, re, shutil, subprocess, tempfile, zipfile
+import editorial, publication
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 SRC=ROOT/'sources'; OUT=ROOT/'San_Remigio'
 def asset(key):
@@ -13,12 +14,16 @@ def main():
     for mf in sorted(SRC.glob('*/manifest.json')):
         m=json.loads(mf.read_text()); dest=OUT/m['output']; folder=mf.parent
         if m['kind']=='html':
-            html=(folder/'document.html').read_text(); html=re.sub(r'@@ASSET:([0-9a-f]{64})@@',lambda x:base64.b64encode(asset(x[1])).decode(),html)
+            html=publication.links((folder/'document.html').read_text()); html=editorial.html(html) if 'Articolo' in m['output'] else html; html=re.sub(r'@@ASSET:([0-9a-f]{64})@@',lambda x:base64.b64encode(asset(x[1])).decode(),html)
             dest.write_text(html,encoding='utf-8')
         elif m['kind']=='ooxml':
             with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
                 for e in m['entries']:
                     data=(folder/'parts'/e['path']).read_bytes() if e.get('text') else asset(e['asset'])
+                    if e.get('text'):
+                        value=publication.links(data.decode('utf-8'))
+                        if 'Articolo' in m['output'] and e['path']=='word/document.xml': value=editorial.word(value)
+                        data=value.encode('utf-8')
                     info=zipfile.ZipInfo(e['path'],(2026,1,1,0,0,0)); info.compress_type=zipfile.ZIP_DEFLATED; z.writestr(info,data)
             with zipfile.ZipFile(dest) as z:
                 assert z.testzip() is None

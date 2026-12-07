@@ -1201,3 +1201,8 @@ SLIDE DI BACKUP: mostrare solo su richiesta.
 
 ## Publication policy (r13 and later)
 Canonical repository: https://github.com/desalvo/AI/tree/main/San_Remigio. Stable output filenames without revision suffix. Italian master; English synchronized. All images, tables and diagrams inline in articles; introductory appendix A, advanced appendix B, references and final author biography. Git history is the version archive. Keep only the current stable copies in Library and Dropbox once GitHub publication and backup are verified. Update sources, run tools/build.py, and commit all outputs (CI rebuilds on source changes). Do not remove prior backups before successful first push and verification. The Handoff revision remains an internal content identifier, not part of filenames.
+
+
+## Publication and editorial update
+
+Public distribution: https://desalvo.github.io/AI/ (IT: it.html). Canonical links are rewritten in generated PPTX/DOCX/HTML and PDF exports. GitHub Actions stages and deploys a bilingual site after verification; repository owners must enable Pages with GitHub Actions in Settings → Pages. The article build normalizes captions, removes guarded redundant illustrations, keeps scientific references, and reduces unnecessary forced page breaks. The slides retain their content. Stable filenames are unchanged. GitHub is authoritative; Dropbox and Library hold recovery copies. Deployment and generated artifacts must be checked before declaring this update complete.

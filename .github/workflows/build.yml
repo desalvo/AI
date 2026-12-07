@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['sources/**', 'tools/build.py', '.github/workflows/build.yml']
+    paths: ['sources/**', 'tools/**', '.github/workflows/build.yml', 'San_Remigio/HANDOFF.md']
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: san-remigio-publication
   cancel-in-progress: false
@@ -13,16 +13,28 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: write
+      pages: read
     steps:
       - uses: actions/checkout@v4
       - name: Install rendering tools
         run: sudo apt-get update && sudo apt-get install -y libreoffice-writer libreoffice-impress fonts-dejavu fonts-liberation fonts-crosextra-carlito fonts-crosextra-caladea poppler-utils
       - name: Rebuild bilingual documents
         run: python3 tools/build.py
-      - name: Verify PDFs
+      - name: Verify PDFs and canonical links
+        shell: bash
         run: |
-          set -e
-          for file in San_Remigio/*.pdf; do pdfinfo "$file" | grep '^Pages:'; done
+          set -euo pipefail
+          for lang in IT EN; do
+            for file in "San_Remigio/San_Remigio_AI_${lang}.pdf" "San_Remigio/San_Remigio_AI_Articolo_${lang}.pdf"; do
+              pdfinfo "$file" | grep '^Pages:'
+              links=$(pdfinfo -url "$file")
+              grep -F 'https://desalvo.github.io/AI/' <<< "$links" >/dev/null
+            done
+          done
+      - name: Stage public website
+        run: python3 tools/site.py
       - name: Publish stable filenames
         if: github.ref == 'refs/heads/main'
         run: |
@@ -33,3 +45,24 @@ jobs:
             git commit -m 'Rebuild bilingual San Remigio publications'
             git push origin HEAD:main
           fi
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
