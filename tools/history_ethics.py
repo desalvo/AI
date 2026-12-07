@@ -91,15 +91,15 @@ def fitpic(slide,b,x,y,w,h):
 def addslide(prs,lang,key,photo_bytes,footer):
     d=J[lang]; a=d[key]; it=lang=='IT'; s=prs.slides.add_slide(prs.slide_layouts[6])
     s.background.fill.solid(); s.background.fill.fore_color.rgb=RGBColor.from_string('FFFFFF')
-    txt(s,.65,.32,11.8,.4,'02 / '+('STORIA' if it else 'HISTORY') if key in ('ape','cabibbo','parisi') else '04 / '+('ETICA E DIRITTO' if it else 'ETHICS AND LAW'),14,TEAL,True)
+    txt(s,.65,.32,11.8,.4,('APPENDICE A / BIOGRAFIE' if it else 'APPENDIX A / BIOGRAPHIES') if key in ('cabibbo','parisi') else ('02 / '+('STORIA' if it else 'HISTORY') if key=='ape' else '04 / '+('ETICA E DIRITTO' if it else 'ETHICS AND LAW')),14,TEAL,True)
     txt(s,.65,.80,12.0,.62,a['title'],30,INK,True)
-    txt(s,.65,1.48,12.0,.48,a['sub'],18,MUTED)
+    txt(s,.65,1.48,12.0,.48,('Giorgio Parisi (Nobel 2021) e Pierluigi Contucci • Bologna, 9 ottobre 2025' if it else 'Giorgio Parisi (2021 Nobel) and Pierluigi Contucci • Bologna, 9 October 2025') if key=='manifesto' else a['sub'],18,MUTED)
     for i,b in enumerate(a['bullets']):
         txt(s,.67,2.13+i*.81,7.40,.77,'•  '+b,17)
     if key in ('pope','cabibbo','parisi','ape'):
-        fitpic(s,photo_bytes,8.35,2.03,4.27,3.25 if key=='ape' else 3.55)
+        fitpic(s,photo_bytes,8.35,2.03,4.27,2.45 if key in ('cabibbo','parisi') else (3.25 if key=='ape' else 3.55))
         credit=d['photoCredit'] if key=='pope' else a['photo']
-        r=txt(s,8.38,5.35 if key=='ape' else 5.63,4.22,.66,credit,10,MUTED)
+        r=txt(s,8.38,4.56 if key in ('cabibbo','parisi') else (5.35 if key=='ape' else 5.63),4.22,.66,credit,10,MUTED)
         if key!='pope':
             r.hyperlink.address={'cabibbo':'https://creativecommons.org/licenses/by-sa/2.0/','parisi':'https://creativecommons.org/licenses/by-sa/4.0/','ape':'https://creativecommons.org/licenses/by/4.0/'}[key]
         if key=='ape':
@@ -122,39 +122,32 @@ def addslide(prs,lang,key,photo_bytes,footer):
     txt(s,12.45,7.02,.52,.25,'0',10,MUTED)
     s.notes_slide.notes_text_frame.text='\n\n'.join(a['paragraphs'])+'\n\n'+'\n'.join(f'{refs(n,lang)[0]} — {refs(n,lang)[1]}' for n in rr)
     return s
+def internal_link(slide,x,y,w,h,label,target,size=13):
+    txt(slide,x,y,w,h,label,size,TEAL,True)
+    slide.shapes[-1].click_action.target_slide=target
+
 def compact_ape(prs,lang,images,footer):
-    """One historical slide: compact portraits, documentary APE image, readable text."""
+    """Keep the main history slide focused on hardware and scientific continuity."""
     d=J[lang]; it=lang=='IT'; s=prs.slides.add_slide(prs.slide_layouts[6])
     s.background.fill.solid(); s.background.fill.fore_color.rgb=RGBColor.from_string('FFFFFF')
     txt(s,.65,.32,11.8,.4,'02 / '+('STORIA' if it else 'HISTORY'),14,TEAL,True)
-    txt(s,.65,.80,12,.62,'APE: Cabibbo, Parisi e il supercalcolo italiano' if it else 'APE: Cabibbo, Parisi and Italian supercomputing',28,INK,True)
+    txt(s,.65,.80,12,.62,'APE: il supercalcolo italiano' if it else 'APE: Italian supercomputing',30,INK,True)
     txt(s,.65,1.48,12,.43,'Dalla fisica teorica al calcolo parallelo e alle neuroscienze' if it else 'From theoretical physics to parallel computing and neuroscience',17,MUTED)
-    profiles=[
-        ('cabibbo',.67,'Nicola Cabibbo (1935–2010)',
-         'Angolo di Cabibbo (1963), teoria del mescolamento dei quark. Presidente INFN; mancato Nobel 2008, molto discusso.' if it else 'Cabibbo angle (1963), quark mixing theory. INFN president; widely debated omission from the 2008 Nobel.',
-         'Marcella Bona · CC BY-SA 2.0',146,'https://creativecommons.org/licenses/by-sa/2.0/'),
-        ('parisi',6.82,'Giorgio Parisi (1948–)',
-         'Allievo di Cabibbo, Nobel 2021: disordine e fluttuazioni nei sistemi complessi. Cofondatore di APE.' if it else 'Cabibbo’s student; 2021 Nobel: disorder and fluctuations in complex systems. APE co-founder.',
-         'Lorenza Parisi · CC BY-SA 4.0',147,'https://creativecommons.org/licenses/by-sa/4.0/')]
-    for key,x,name,body,credit,n,lic in profiles:
-        fitpic(s,images[key],x,2.02,1.34,1.48)
-        cr=txt(s,x,3.54,1.34,.40,credit,8,MUTED); cr.hyperlink.address=lic
-        txt(s,x+1.49,2.02,4.35,.35,name,17,TEAL,True)
-        txt(s,x+1.49,2.47,4.35,1.06,body,15,INK)
-        r=txt(s,x+1.49,3.55,4.35,.25,'Foto / Photo: Wikimedia Commons',10,MUTED); r.hyperlink.address=refs(n,lang)[1]
-    rect(s,.65,4.01,12.02,2.22)
-    fitpic(s,images['ape'],.83,4.10,3.15,1.70)
-    cr=txt(s,.83,5.83,3.15,.33,'Enzo Marinari / EPJ H (2025) · CC BY 4.0',8,MUTED); cr.hyperlink.address='https://creativecommons.org/licenses/by/4.0/'
-    txt(s,4.20,4.13,8.15,.37,'1984: APE all’INFN' if it else '1984: APE at INFN',18,TEAL,True)
-    txt(s,4.20,4.57,8.15,.56,'APE → APE100 → APEmille → apeNEXT: simulazioni QCD, architetture parallele e interconnessioni.' if it else 'APE → APE100 → APEmille → apeNEXT: QCD simulations, parallel architectures and interconnects.',15,INK)
-    txt(s,4.20,5.22,8.15,.76,'2016–2023: WaveScalES e DPSNN nello Human Brain Project; continuità in EBRAINS (Cobrawap). Il parallelismo è una base dell’AI moderna.' if it else '2016–2023: WaveScalES and DPSNN in the Human Brain Project; continuity in EBRAINS (Cobrawap). Parallelism underpins modern AI.',15,INK)
-    links=[(140,'Cabibbo'),(143,'Parisi / Nobel'),(136,'INFN / APE'),(137,'APE Lab / HBP'),(148,'Foto APE / APE photo')]
-    for i,(n,label) in enumerate(links):
-        r=txt(s,.68+i*2.44,6.45,2.30,.30,label,11,TEAL); r.hyperlink.address=refs(n,lang)[1]
+    points=[
+        '1984: Nicola Cabibbo, fisico teorico, e Giorgio Parisi, Nobel per la Fisica 2021, promuovono APE all’INFN.' if it else '1984: Nicola Cabibbo, theoretical physicist, and Giorgio Parisi, 2021 Physics Nobel laureate, initiate APE at INFN.',
+        'APE, APE100, APEmille e apeNEXT: simulazioni QCD, architetture parallele e interconnessioni.' if it else 'APE, APE100, APEmille and apeNEXT: QCD simulations, parallel architectures and interconnects.',
+        '2016–2023: WaveScalES e DPSNN nello Human Brain Project; continuità in EBRAINS (Cobrawap).' if it else '2016–2023: WaveScalES and DPSNN in the Human Brain Project; continuity in EBRAINS (Cobrawap).']
+    for i,body in enumerate(points):
+        txt(s,.67,2.13+i*1.03,7.40,.95,'•  '+body,17)
+    fitpic(s,images['ape'],8.35,2.05,4.27,2.85)
+    cr=txt(s,8.38,4.96,4.22,.60,d['ape']['photo'],10,MUTED); cr.hyperlink.address='https://creativecommons.org/licenses/by/4.0/'
+    rect(s,.65,5.62,7.35,.65)
+    txt(s,.83,5.72,7.0,.51,d['ape']['take'],15,TEAL,True)
+    for i,(n,label) in enumerate([(136,'INFN / APE'),(137,'APE Lab / HBP'),(138,'EBRAINS'),(148,'Foto APE / APE photo')]):
+        r=txt(s,.68+i*3.0,6.45,2.85,.30,label,12,TEAL); r.hyperlink.address=refs(n,lang)[1]
     txt(s,.65,7.02,12,.26,footer,10,MUTED)
     txt(s,12.45,7.02,.52,.25,'0',10,MUTED)
-    rr=sorted(set(d['ape']['refs']+d['cabibbo']['refs']+d['parisi']['refs']))
-    s.notes_slide.notes_text_frame.text='\n\n'.join(p for k in ('cabibbo','parisi','ape') for p in d[k]['paragraphs'])+'\n\n'+'\n'.join(f'{refs(n,lang)[0]} — {refs(n,lang)[1]}' for n in rr)
+    s.notes_slide.notes_text_frame.text='\n\n'.join(d['ape']['paragraphs'])+'\n\n'+('Biografie: appendice A.' if it else 'Biographies: Appendix A.')+'\n'+'\n'.join(f'{refs(n,lang)[0]} — {refs(n,lang)[1]}' for n in d['ape']['refs'])
     return s
 def slide_text(s):
     return [sh.text.strip() for sh in s.shapes if sh.has_text_frame and sh.text.strip()]
@@ -168,11 +161,32 @@ def slides(path,lang,b):
         m=[i for i,s in enumerate(prs.slides) if i >= 2 and title in slide_text(s)]
         if len(m)!=1: raise ValueError('Slide anchor: '+title+' '+str(m))
         return m[0]
+    # Base slide 61 is the Appendix A divider, as recorded in the handoff.
+    # Place biographies immediately after it; keep the main section length unchanged.
+    divider=prs.slides[60]
+    if not any(('APPENDICE A' if lang=='IT' else 'APPENDIX A') in t.upper() for t in slide_text(divider)):
+        raise ValueError('Appendix A divider mismatch')
+    targets={}
+    for offset,key in enumerate(('cabibbo','parisi')):
+        targets[key]=addslide(prs,lang,key,b[key],footer)
+        lst=prs.slides._sldIdLst; sid=lst[-1]; lst.remove(sid); lst.insert(61+offset,sid)
+    main={}
     for key,anchor in [('ape',d['history']),('pope',d['chapter5']),('manifesto',d['chapter5'])]:
         idx=find(anchor)
-        if key=='ape': compact_ape(prs,lang,b,footer)
-        else: addslide(prs,lang,key,b.get(key,b['pope']),footer)
+        main[key]=compact_ape(prs,lang,b,footer) if key=='ape' else addslide(prs,lang,key,b[key] if key=='pope' else b['pope'],footer)
         lst=prs.slides._sldIdLst; sid=lst[-1]; lst.remove(sid); lst.insert(idx,sid)
+    # Native internal slide actions, resolved to final slide numbers after reordering.
+    it=lang=='IT'
+    numbers={key:next(i for i,s in enumerate(prs.slides,1) if s.slide_id==target.slide_id) for key,target in targets.items()}
+    for i,key in enumerate(('cabibbo','parisi')):
+        label=('Appendice A' if it else 'Appendix A')+f' · {key.capitalize()} ({numbers[key]})'
+        internal_link(main['ape'],8.38,5.66+i*.36,4.22,.33,label,targets[key],12)
+    internal_link(main['manifesto'],8.45,5.68,4.12,.40,('Appendice A' if it else 'Appendix A')+f' · Parisi ({numbers["parisi"]})',targets['parisi'],13)
+    for key,target in targets.items():
+        internal_link(target,8.38,5.55,4.22,.35,'Torna ad APE' if it else 'Back to APE',main['ape'],13)
+        if key=='parisi':
+            internal_link(target,8.38,5.94,4.22,.35,'Torna al manifesto' if it else 'Back to manifesto',main['manifesto'],13)
+    if len(prs.slides)!=141: raise ValueError('Expected 141 slides after appendix insertion')
     for i,s in enumerate(prs.slides,1):
         nums=[sh for sh in s.shapes if sh.has_text_frame and re.fullmatch(r'\d+',sh.text.strip()) and sh.top>Inches(6.8) and sh.left>Inches(11.9)]
         if len(nums)!=1: raise ValueError(f'Page number on slide {i}: {len(nums)}')
@@ -252,10 +266,10 @@ def apply(out):
     if handoff.exists():
         t=handoff.read_text(encoding='utf-8')
         marker='## APE historical portraits and documentary photograph'
-        section=marker+'\n\nThree new slides relative to the 136-slide base (139 total; 63 main, 76 appendix/end matter). The single existing APE history slide incorporates two compact portraits, brief biographies and a documentary hardware photograph; full biographies remain in the speaker notes and both manuscripts. References 140–148; individual image licences and credits remain. Nobel 2008 omission is distinguished from confidential official nominations. The 50-minute target is retained.\n'
+        section=marker+'\n\nFive new slides relative to the 136-slide base (141 total; 63 main, 78 appendix/end matter). The APE history slide contains a brief introduction to Cabibbo and Parisi plus a documentary hardware photograph. The manifesto slide briefly identifies Parisi as a Nobel laureate. Two illustrated biographies immediately follow the Appendix A divider; native internal links connect APE and the manifesto to the biographies and back. The full biographies also remain in both manuscripts. References 140–148; individual image licences and credits remain. Nobel 2008 omission is distinguished from confidential official nominations. The 50-minute target is retained.\n'
         if marker in t:
             t=re.sub(re.escape(marker)+r'\n.*?(?=\n## |\Z)',lambda _:section.rstrip(),t,flags=re.S)+'\n'
         else:
             t=t.rstrip()+'\n\n'+section
         handoff.write_text(t,encoding='utf-8')
-    print('History and ethics: three new slides per language; compact APE layout; articles and references updated.')
+    print('History and ethics: three main and two appendix slides per language; internal biography navigation; articles and references updated.')
