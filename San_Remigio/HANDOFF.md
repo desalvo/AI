@@ -1231,3 +1231,7 @@ Apply to the final author slide, final article biography and bilingual public we
 ## History and ethics update — 2026-12-07
 
 Three new slides per language in main chapters (139 total, 63 main, 76 appendix/end matter). Articles contain corresponding discursive sections with photographs, tables and references [132–139]. APE (Cabibbo, INFN Rome, 1984) is a precursor to the computational foundations of modern AI; scientific continuity via WaveScalES (HBP 2016–2023), DPSNN and HBP–EBRAINS/Cobrawap, not an administrative merger. Magnifica Humanitas (Leo XIV, 15 May 2026, promulgation 25 May), and Bologna Manifesto/petition (Parisi and Contucci, 9 Oct 2025). The original documentary photo, Aike 1942, Wikimedia Commons CC0 1.0, is retrieved on first build and cached with SHA-256. The build is blocked if the photograph cannot be retrieved. Stable Pages URLs unchanged. Scientific content outside the new sections is preserved. The 50-minute talk target remains; presenter should condense other discussion as needed.
+
+## APE historical portraits and documentary photograph
+
+Three new slides relative to the 136-slide base (139 total; 63 main, 76 appendix/end matter). The single existing APE history slide incorporates two compact portraits, brief biographies and a documentary hardware photograph; full biographies remain in the speaker notes and both manuscripts. References 140–148; individual image licences and credits remain. Nobel 2008 omission is distinguished from confidential official nominations. The 50-minute target is retained.
