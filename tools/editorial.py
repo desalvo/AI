@@ -21,7 +21,19 @@ def selected(s):
         return int(m[1])
     return None
 
+# Remove production/layout commentary from reader-facing prose, preserving credits.
+READER_META = (
+    "Le fotografie scientifiche, gli schemi, i grafici, le tabelle e le vignette sono integrati nei paragrafi pertinenti.",
+    "Scientific photographs, diagrams, charts, tables and cartoons are integrated into the relevant sections.",
+    "Le figure sono collocate nei paragrafi pertinenti.",
+    "Figures appear within the relevant sections.",
+    "Grafici e schemi provengono dagli elementi grafici della presentazione; le tabelle sono modificabili.",
+    "Charts and diagrams come from the original graphical elements of the presentation; tables are editable.",
+)
+
 def clean_text(s):
+    for sentence in READER_META:
+        s=s.replace(sentence+' ', '').replace(sentence, '')
     replacements = {
         'Vignetta originale: ': '', 'Original cartoon: ': '',
         ' — illustrazione concettuale originale': '', ' — original conceptual illustration': '',
