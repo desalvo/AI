@@ -122,6 +122,40 @@ def addslide(prs,lang,key,photo_bytes,footer):
     txt(s,12.45,7.02,.52,.25,'0',10,MUTED)
     s.notes_slide.notes_text_frame.text='\n\n'.join(a['paragraphs'])+'\n\n'+'\n'.join(f'{refs(n,lang)[0]} — {refs(n,lang)[1]}' for n in rr)
     return s
+def compact_ape(prs,lang,images,footer):
+    """One historical slide: compact portraits, documentary APE image, readable text."""
+    d=J[lang]; it=lang=='IT'; s=prs.slides.add_slide(prs.slide_layouts[6])
+    s.background.fill.solid(); s.background.fill.fore_color.rgb=RGBColor.from_string('FFFFFF')
+    txt(s,.65,.32,11.8,.4,'02 / '+('STORIA' if it else 'HISTORY'),14,TEAL,True)
+    txt(s,.65,.80,12,.62,'APE: Cabibbo, Parisi e il supercalcolo italiano' if it else 'APE: Cabibbo, Parisi and Italian supercomputing',28,INK,True)
+    txt(s,.65,1.48,12,.43,'Dalla fisica teorica al calcolo parallelo e alle neuroscienze' if it else 'From theoretical physics to parallel computing and neuroscience',17,MUTED)
+    profiles=[
+        ('cabibbo',.67,'Nicola Cabibbo (1935–2010)',
+         'Angolo di Cabibbo (1963), teoria del mescolamento dei quark. Presidente INFN; mancato Nobel 2008, molto discusso.' if it else 'Cabibbo angle (1963), quark mixing theory. INFN president; widely debated omission from the 2008 Nobel.',
+         'Marcella Bona · CC BY-SA 2.0',146,'https://creativecommons.org/licenses/by-sa/2.0/'),
+        ('parisi',6.82,'Giorgio Parisi (1948–)',
+         'Allievo di Cabibbo, Nobel 2021: disordine e fluttuazioni nei sistemi complessi. Cofondatore di APE.' if it else 'Cabibbo’s student; 2021 Nobel: disorder and fluctuations in complex systems. APE co-founder.',
+         'Lorenza Parisi · CC BY-SA 4.0',147,'https://creativecommons.org/licenses/by-sa/4.0/')]
+    for key,x,name,body,credit,n,lic in profiles:
+        fitpic(s,images[key],x,2.02,1.34,1.48)
+        cr=txt(s,x,3.54,1.34,.40,credit,8,MUTED); cr.hyperlink.address=lic
+        txt(s,x+1.49,2.02,4.35,.35,name,17,TEAL,True)
+        txt(s,x+1.49,2.47,4.35,1.06,body,15,INK)
+        r=txt(s,x+1.49,3.55,4.35,.25,'Foto / Photo: Wikimedia Commons',10,MUTED); r.hyperlink.address=refs(n,lang)[1]
+    rect(s,.65,4.01,12.02,2.22)
+    fitpic(s,images['ape'],.83,4.10,3.15,1.70)
+    cr=txt(s,.83,5.83,3.15,.33,'Enzo Marinari / EPJ H (2025) · CC BY 4.0',8,MUTED); cr.hyperlink.address='https://creativecommons.org/licenses/by/4.0/'
+    txt(s,4.20,4.13,8.15,.37,'1984: APE all’INFN' if it else '1984: APE at INFN',18,TEAL,True)
+    txt(s,4.20,4.57,8.15,.56,'APE → APE100 → APEmille → apeNEXT: simulazioni QCD, architetture parallele e interconnessioni.' if it else 'APE → APE100 → APEmille → apeNEXT: QCD simulations, parallel architectures and interconnects.',15,INK)
+    txt(s,4.20,5.22,8.15,.76,'2016–2023: WaveScalES e DPSNN nello Human Brain Project; continuità in EBRAINS (Cobrawap). Il parallelismo è una base dell’AI moderna.' if it else '2016–2023: WaveScalES and DPSNN in the Human Brain Project; continuity in EBRAINS (Cobrawap). Parallelism underpins modern AI.',15,INK)
+    links=[(140,'Cabibbo'),(143,'Parisi / Nobel'),(136,'INFN / APE'),(137,'APE Lab / HBP'),(148,'Foto APE / APE photo')]
+    for i,(n,label) in enumerate(links):
+        r=txt(s,.68+i*2.44,6.45,2.30,.30,label,11,TEAL); r.hyperlink.address=refs(n,lang)[1]
+    txt(s,.65,7.02,12,.26,footer,10,MUTED)
+    txt(s,12.45,7.02,.52,.25,'0',10,MUTED)
+    rr=sorted(set(d['ape']['refs']+d['cabibbo']['refs']+d['parisi']['refs']))
+    s.notes_slide.notes_text_frame.text='\n\n'.join(p for k in ('cabibbo','parisi','ape') for p in d[k]['paragraphs'])+'\n\n'+'\n'.join(f'{refs(n,lang)[0]} — {refs(n,lang)[1]}' for n in rr)
+    return s
 def slide_text(s):
     return [sh.text.strip() for sh in s.shapes if sh.has_text_frame and sh.text.strip()]
 def slides(path,lang,b):
@@ -134,8 +168,10 @@ def slides(path,lang,b):
         m=[i for i,s in enumerate(prs.slides) if i >= 2 and title in slide_text(s)]
         if len(m)!=1: raise ValueError('Slide anchor: '+title+' '+str(m))
         return m[0]
-    for key,anchor in [('cabibbo',d['history']),('parisi',d['history']),('ape',d['history']),('pope',d['chapter5']),('manifesto',d['chapter5'])]:
-        idx=find(anchor); addslide(prs,lang,key,b.get(key,b['pope']),footer)
+    for key,anchor in [('ape',d['history']),('pope',d['chapter5']),('manifesto',d['chapter5'])]:
+        idx=find(anchor)
+        if key=='ape': compact_ape(prs,lang,b,footer)
+        else: addslide(prs,lang,key,b.get(key,b['pope']),footer)
         lst=prs.slides._sldIdLst; sid=lst[-1]; lst.remove(sid); lst.insert(idx,sid)
     for i,s in enumerate(prs.slides,1):
         nums=[sh for sh in s.shapes if sh.has_text_frame and re.fullmatch(r'\d+',sh.text.strip()) and sh.top>Inches(6.8) and sh.left>Inches(11.9)]
@@ -216,6 +252,10 @@ def apply(out):
     if handoff.exists():
         t=handoff.read_text(encoding='utf-8')
         marker='## APE historical portraits and documentary photograph'
-        if marker not in t:
-            handoff.write_text(t+'\n\n'+marker+'\n\nFive new slides relative to the 136-slide base (141 total; 65 main, 76 appendix/end matter). Dedicated Cabibbo and Parisi profiles, credited portraits, and early APE documentary photograph. References 140–148; photo licences are individual, not a blanket licence. APE historical material is also added to both manuscripts and HTML. Nobel 2008 omission is distinguished from confidential official nominations. The 50-minute target is retained by concise narration.\n',encoding='utf-8')
-    print('History and ethics: five new slides per language; articles and references updated.')
+        section=marker+'\n\nThree new slides relative to the 136-slide base (139 total; 63 main, 76 appendix/end matter). The single existing APE history slide incorporates two compact portraits, brief biographies and a documentary hardware photograph; full biographies remain in the speaker notes and both manuscripts. References 140–148; individual image licences and credits remain. Nobel 2008 omission is distinguished from confidential official nominations. The 50-minute target is retained.\n'
+        if marker in t:
+            t=re.sub(re.escape(marker)+r'\n.*?(?=\n## |\Z)',lambda _:section.rstrip(),t,flags=re.S)+'\n'
+        else:
+            t=t.rstrip()+'\n\n'+section
+        handoff.write_text(t,encoding='utf-8')
+    print('History and ethics: three new slides per language; compact APE layout; articles and references updated.')
