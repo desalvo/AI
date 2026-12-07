@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Source-based history and ethics additions; Italian master and English translation."""
 import base64, hashlib, io, json, re, time, urllib.request
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 from PIL import Image, ImageOps
 from pptx import Presentation
@@ -202,21 +202,76 @@ def hyperlink(p,label,url):
     color=OxmlElement('w:color'); color.set(qn('w:val'),TEAL); rp.append(color)
     u=OxmlElement('w:u'); u.set(qn('w:val'),'single'); rp.append(u); r.append(rp)
     t=OxmlElement('w:t'); t.text=label; r.append(t); h.append(r); p._p.append(h)
+def article_plan(d):
+    # Main history/ethics sections first; complete biographies belong to Appendix A.
+    return [('ape',d['history']),('pope',d['ethics']),('manifesto',d['ethics']),('cabibbo',None),('parisi',None)]
+
+def appendix_heading(text,lang,letter):
+    prefix='Appendice' if lang=='IT' else 'Appendix'
+    return bool(re.match(r'^'+prefix+r'\s+'+letter+r'(?:\s|[.:—–-]|$)',text.strip(),re.I)) and not bool(re.match(r'^'+prefix+r'\s+'+letter+r'\.\d',text.strip(),re.I))
+
+def article_paragraphs(d,key,lang):
+    ps=list(d[key]['paragraphs'])
+    if key=='ape':
+        if lang=='IT':
+            ps[0]=ps[0].replace('Nicola Cabibbo','Nicola Cabibbo, fisico teorico',1).replace('Giorgio Parisi','Giorgio Parisi (Nobel per la Fisica 2021)',1)
+        else:
+            ps[0]=ps[0].replace('Nicola Cabibbo','Nicola Cabibbo, a theoretical physicist',1).replace('Giorgio Parisi','Giorgio Parisi (2021 Physics Nobel laureate)',1)
+    if key=='manifesto':
+        if lang=='IT':
+            ps[0]=ps[0].replace('Giorgio Parisi','Giorgio Parisi (Nobel per la Fisica 2021)',1)
+        else:
+            ps[0]=ps[0].replace('Giorgio Parisi','Giorgio Parisi (2021 Physics Nobel laureate)',1)
+    return ps
+
+def article_nav(key,lang):
+    it=lang=='IT'
+    if key=='ape':
+        return [('cabibbo','Appendice A: Nicola Cabibbo' if it else 'Appendix A: Nicola Cabibbo'),('parisi','Appendice A: Giorgio Parisi' if it else 'Appendix A: Giorgio Parisi')]
+    if key=='manifesto':
+        return [('parisi','Appendice A: Giorgio Parisi' if it else 'Appendix A: Giorgio Parisi')]
+    if key in ('cabibbo','parisi'):
+        links=[('ape','Torna alla sezione APE' if it else 'Back to APE')]
+        if key=='parisi':
+            links.append(('manifesto','Torna al manifesto' if it else 'Back to the manifesto'))
+        return links
+    return []
+
+def bookmark(p,name,number):
+    a=OxmlElement('w:bookmarkStart'); a.set(qn('w:id'),str(number)); a.set(qn('w:name'),name)
+    z=OxmlElement('w:bookmarkEnd'); z.set(qn('w:id'),str(number))
+    p._p.insert(1 if p._p.pPr is not None else 0,a); p._p.append(z)
+
+def internal_word_link(p,label,target):
+    h=OxmlElement('w:hyperlink'); h.set(qn('w:anchor'),'AI_'+target); h.set(qn('w:history'),'1')
+    r=OxmlElement('w:r'); rp=OxmlElement('w:rPr')
+    color=OxmlElement('w:color'); color.set(qn('w:val'),TEAL); rp.append(color)
+    u=OxmlElement('w:u'); u.set(qn('w:val'),'single'); rp.append(u); r.append(rp)
+    t=OxmlElement('w:t'); t.text=label; r.append(t); h.append(r); p._p.append(h)
+
 def word(path,lang,b):
     doc=Document(path); d=J[lang]; it=lang=='IT'
     def anchor(title):
         ps=[p for p in doc.paragraphs if p.text==title and p.style.name.startswith('Heading')]
         if len(ps)!=1: raise ValueError('Word anchor: '+title)
         return ps[0]
-    for key,title in [('cabibbo',d['history']),('parisi',d['history']),('ape',d['history']),('pope',d['ethics']),('manifesto',d['ethics'])]:
-        a=d[key]; p=anchor(title)
-        p.insert_paragraph_before(a['title'],'Heading 2')
+    def appendix(letter):
+        ps=[p for p in doc.paragraphs if p.style.name.startswith('Heading') and appendix_heading(p.text,lang,letter)]
+        if len(ps)!=1: raise ValueError(f'Word Appendix {letter}: {[p.text for p in ps]}')
+        return ps[0]
+    aa,ab=appendix('A'),appendix('B')
+    bookmark_ids=[int(x.get(qn('w:id'))) for x in doc.element.xpath('.//w:bookmarkStart') if x.get(qn('w:id'),'').isdigit()]
+    base=max(bookmark_ids,default=0)+1
+    for offset,(key,title) in enumerate(article_plan(d)):
+        a=d[key]; p=anchor(title) if title is not None else ab
+        heading=p.insert_paragraph_before(a['title'],'Heading 2')
+        bookmark(heading,'AI_'+key,base+offset)
         p.insert_paragraph_before(a['sub'])
-        for i,v in enumerate(a['paragraphs']):
+        for i,v in enumerate(article_paragraphs(d,key,lang)):
             p.insert_paragraph_before(v)
             if i==0 and key in ('pope','cabibbo','parisi','ape'):
                 pp=p.insert_paragraph_before(); pp.alignment=WD_ALIGN_PARAGRAPH.CENTER
-                pp.add_run().add_picture(io.BytesIO(b[key]),height=DI(2.15))
+                pp.add_run().add_picture(io.BytesIO(b[key]),height=DI(.85 if key in ('cabibbo','parisi') else 2.15))
                 cap=p.insert_paragraph_before(d['photoCredit'] if key=='pope' else a['photo'],'Caption'); cap.alignment=WD_ALIGN_PARAGRAPH.CENTER
                 if key!='pope':
                     cap.add_run(' · '); hyperlink(cap,'CC',{'cabibbo':'https://creativecommons.org/licenses/by-sa/2.0/','parisi':'https://creativecommons.org/licenses/by-sa/4.0/','ape':'https://creativecommons.org/licenses/by/4.0/'}[key])
@@ -225,6 +280,12 @@ def word(path,lang,b):
             for label,desc in a['flow']:
                 c=table.add_row().cells; c[0].text=label; c[1].text=desc
             p._p.addprevious(table._tbl)
+        nav=article_nav(key,lang)
+        if nav:
+            q=p.insert_paragraph_before()
+            for i,(target,label) in enumerate(nav):
+                if i: q.add_run(' · ')
+                internal_word_link(q,label,target)
         q=p.insert_paragraph_before()
         q.add_run(d['sourceLabel']+': ').bold=True
         for i,n in enumerate(a['refs']+([139] if key=='pope' else [])):
@@ -234,26 +295,67 @@ def word(path,lang,b):
     for n in range(132,149):
         q=p.insert_paragraph_before(style='Reference'); label,url=refs(n,lang)
         q.add_run(f'[{n}] {label} — '); hyperlink(q,url,url)
+    # Check placement and uniqueness in the final paragraph sequence before publication.
+    paragraphs=doc.paragraphs
+    def pos(el):
+        return next(i for i,p in enumerate(paragraphs) if p._p is el)
+    pa,pb=pos(aa._p),pos(ab._p)
+    for key in ('cabibbo','parisi'):
+        matches=[i for i,p in enumerate(paragraphs) if p.text==d[key]['title'] and p.style.name.startswith('Heading')]
+        if len(matches)!=1 or not pa<matches[0]<pb:
+            raise ValueError('Biography not exclusively in Word Appendix A: '+key)
+        for v in d[key]['paragraphs']:
+            if any(p.text==v for p in paragraphs[:pa]):
+                raise ValueError('Biography paragraph leaked into Word main body: '+key)
+    for key in ('ape','manifesto'):
+        if not pos(anchor(d[key]['title'])._p)<pa:
+            raise ValueError('Main article section misplaced: '+key)
     doc.save(path)
+
 def html(path,lang,b):
     d=J[lang]; s=path.read_text(encoding='utf-8')
-    for key,title in [('cabibbo',d['history']),('parisi',d['history']),('ape',d['history']),('pope',d['ethics']),('manifesto',d['ethics'])]:
+    def appendix_match(letter):
+        matches=[]
+        for m in re.finditer(r'<h([1-6])\b[^>]*>(.*?)</h\1\s*>',s,re.I|re.S):
+            label=unescape(re.sub(r'<[^>]+>','',m.group(2))).strip()
+            if appendix_heading(label,lang,letter):
+                matches.append(m)
+        if len(matches)!=1: raise ValueError(f'HTML Appendix {letter}: {len(matches)}')
+        return matches[0]
+    for key,title in article_plan(d):
         a=d[key]; block=f'<h3 id="new-{key}">{escape(a["title"])}</h3><p class="subtitle">{escape(a["sub"])}</p>'
-        for i,v in enumerate(a['paragraphs']):
+        for i,v in enumerate(article_paragraphs(d,key,lang)):
             block+='<p>'+escape(v)+'</p>'
             if i==0 and key in ('pope','cabibbo','parisi','ape'):
                 credit=d['photoCredit'] if key=='pope' else a['photo']
                 license_url={'pope':'https://creativecommons.org/publicdomain/zero/1.0/','cabibbo':'https://creativecommons.org/licenses/by-sa/2.0/','parisi':'https://creativecommons.org/licenses/by-sa/4.0/','ape':'https://creativecommons.org/licenses/by/4.0/'}[key]
-                block+='<figure><img alt="'+escape(a['title'],quote=True)+'" style="max-height:300px;width:auto" src="data:image/jpeg;base64,'+base64.b64encode(b[key]).decode()+'"><figcaption>'+escape(credit)+' · <a href="'+license_url+'">CC</a></figcaption></figure>'
+                height=112 if key in ('cabibbo','parisi') else 300
+                block+='<figure><img alt="'+escape(a['title'],quote=True)+'" style="max-height:'+str(height)+'px;width:auto" src="data:image/jpeg;base64,'+base64.b64encode(b[key]).decode()+'"><figcaption>'+escape(credit)+' · <a href="'+license_url+'">CC</a></figcaption></figure>'
         if 'flow' in a:
             block+='<table><tbody>'+''.join('<tr><th scope="row">'+escape(x)+'</th><td>'+escape(y)+'</td></tr>' for x,y in a['flow'])+'</tbody></table>'
+        nav=article_nav(key,lang)
+        if nav:
+            block+='<p class="reference">'+ ' · '.join('<a href="#new-'+target+'">'+escape(label)+'</a>' for target,label in nav)+'</p>'
         block+='<p class="reference">'+escape(d['sourceLabel'])+': '+ ' · '.join('<a href="'+escape(refs(n,lang)[1],quote=True)+'">'+escape(refs(n,lang)[0])+'</a>' for n in a['refs']+([139] if key=='pope' else []))+'</p>'
-        pattern=r'<h[23]\b[^>]*>'+re.escape(escape(title)) +r'</h[23]>'
-        s,count=re.subn(pattern,lambda m:block+m[0],s)
-        if count!=1: raise ValueError('HTML anchor: '+title)
+        if title is None:
+            m=appendix_match('B'); s=s[:m.start()]+block+s[m.start():]
+        else:
+            pattern=r'<h[23]\b[^>]*>'+re.escape(escape(title)) +r'</h[23]>'
+            s,count=re.subn(pattern,lambda m:block+m[0],s)
+            if count!=1: raise ValueError('HTML anchor: '+title)
     block=''.join(f'<p class="reference">[{n}] {escape(refs(n,lang)[0])} — <a href="{escape(refs(n,lang)[1],quote=True)}">{escape(refs(n,lang)[1])}</a></p>' for n in range(132,149))
     s,count=re.subn(r'<h2\b[^>]*>'+re.escape(escape(d['bio']))+r'</h2>',lambda m:block+m[0],s)
     if count!=1: raise ValueError('HTML biography anchor')
+    pa,pb=appendix_match('A').start(),appendix_match('B').start()
+    for key in ('cabibbo','parisi'):
+        marker='id="new-'+key+'"'
+        if s.count(marker)!=1 or not pa<s.index(marker)<pb:
+            raise ValueError('Biography not exclusively in HTML Appendix A: '+key)
+        if any(escape(v) in s[:pa] for v in d[key]['paragraphs']):
+            raise ValueError('Biography paragraph leaked into HTML main body: '+key)
+    for key in ('ape','manifesto'):
+        if not s.index('id="new-'+key+'"')<pa:
+            raise ValueError('Main HTML section misplaced: '+key)
     path.write_text(s,encoding='utf-8')
 def apply(out):
     b={'pope':photo()}
@@ -266,10 +368,10 @@ def apply(out):
     if handoff.exists():
         t=handoff.read_text(encoding='utf-8')
         marker='## APE historical portraits and documentary photograph'
-        section=marker+'\n\nFive new slides relative to the 136-slide base (141 total; 63 main, 78 appendix/end matter). The APE history slide contains a brief introduction to Cabibbo and Parisi plus a documentary hardware photograph. The manifesto slide briefly identifies Parisi as a Nobel laureate. Two illustrated biographies immediately follow the Appendix A divider; native internal links connect APE and the manifesto to the biographies and back. The full biographies also remain in both manuscripts. References 140–148; individual image licences and credits remain. Nobel 2008 omission is distinguished from confidential official nominations. The 50-minute target is retained.\n'
+        section=marker+'\n\nFive new slides relative to the 136-slide base (141 total; 63 main, 78 appendix/end matter). The APE history slide contains a brief introduction to Cabibbo and Parisi plus a documentary hardware photograph. The manifesto slide briefly identifies Parisi as a Nobel laureate. Two illustrated biographies immediately follow the Appendix A divider; native internal links connect APE and the manifesto to the biographies and back. The illustrated biographies are in Appendix A of both manuscripts as well (DOCX, PDF and HTML), with internal cross-references in APE and the manifesto; structural validation prevents their reappearance in the main article. References 140–148; individual image licences and credits remain. Nobel 2008 omission is distinguished from confidential official nominations. The 50-minute target is retained.\n'
         if marker in t:
             t=re.sub(re.escape(marker)+r'\n.*?(?=\n## |\Z)',lambda _:section.rstrip(),t,flags=re.S)+'\n'
         else:
             t=t.rstrip()+'\n\n'+section
         handoff.write_text(t,encoding='utf-8')
-    print('History and ethics: three main and two appendix slides per language; internal biography navigation; articles and references updated.')
+    print('History and ethics: three main and two appendix slides per language; internal biography navigation; biographies moved to article Appendix A and validated; references updated.')
