@@ -19,6 +19,17 @@ from docx.opc.constants import RELATIONSHIP_TYPE as RT
 ROOT=Path(__file__).resolve().parents[1]
 J=json.loads((ROOT/'tools'/'history_ethics.json').read_text(encoding='utf-8'))
 PHOTO_URL='https://upload.wikimedia.org/wikipedia/commons/b/b1/Papa_Le%C3%B3n_XIV.jpg'
+# Bilingual historical profiles and image-level attribution.
+for _lang, _profiles in json.loads("{\"IT\":{\"cabibbo\":{\"title\":\"Nicola Cabibbo (1935–2010)\",\"sub\":\"Fisica delle particelle, ricerca pubblica e supercalcolo\",\"bullets\":[\"1963: formula la teoria del mescolamento dei quark (angolo di Cabibbo), base della futura matrice CKM.\",\"Docente alla Sapienza; presidente dell’INFN e della Pontificia Accademia delle Scienze.\",\"Nel 1984 avvia APE con Giorgio Parisi e altri ricercatori: la fisica teorica incontra l’informatica.\",\"Il Nobel 2008 premiò Kobayashi e Maskawa per un’estensione della teoria; la sua esclusione fu molto discussa.\"],\"take\":\"Un contributo da Nobel, pur senza ricevere il premio.\",\"paragraphs\":[\"Nicola Cabibbo, nato a Roma nel 1935 e scomparso nel 2010, fu uno dei protagonisti della fisica teorica italiana. Nel 1963 spiegò la struttura delle interazioni deboli mediante il mescolamento oggi descritto dall’angolo di Cabibbo; questo lavoro preparò la teoria di Kobayashi e Maskawa e la matrice CKM del Modello Standard.\",\"Fu docente alla Sapienza, presidente dell’INFN e della Pontificia Accademia delle Scienze. Con Giorgio Parisi e altri colleghi promosse il progetto APE, dimostrando quanto simulazione numerica e progettazione hardware potessero contribuire alla ricerca fondamentale.\",\"Cabibbo fu pubblicamente considerato meritevole del Nobel per la fisica. Nel 2008 il premio andò a Kobayashi e Maskawa (insieme a Nambu per un altro contributo), suscitando ampio dibattito sulla sua esclusione. Non si può confermare una specifica candidatura ufficiale recente: le nomine Nobel sono riservate per 50 anni. [140–142]\"],\"refs\":[140,141,142],\"photo\":\"Nicola Cabibbo, Nagoya 2006. Marcella Bona / Wikimedia Commons, CC BY-SA 2.0.\"},\"parisi\":{\"title\":\"Giorgio Parisi (1948–)\",\"sub\":\"Premio Nobel per la Fisica 2021 • Dai quark ai sistemi complessi\",\"bullets\":[\"Allievo di Cabibbo alla Sapienza; fisico teorico e ricercatore associato INFN.\",\"Ha studiato sistemi disordinati, vetri di spin e fenomeni collettivi complessi.\",\"Nobel 2021 per le scoperte sulle relazioni tra disordine e fluttuazioni nei sistemi fisici.\",\"Cofondatore di APE: architettura, compilatore e algoritmi per le simulazioni.\"],\"take\":\"Dalla fisica computazionale alla ricerca indipendente sull’AI.\",\"paragraphs\":[\"Giorgio Parisi, nato a Roma nel 1948, si laureò alla Sapienza nel 1970 sotto la guida di Nicola Cabibbo. Ha contribuito alla fisica delle particelle, alla meccanica statistica e alla comprensione dei sistemi complessi, in particolare dei vetri di spin e dei sistemi disordinati.\",\"Nel 2021 ricevette il premio Nobel per la Fisica per il suo lavoro sul rapporto fra disordine e fluttuazioni nei sistemi fisici. Le sue ricerche hanno ricadute in discipline diverse, dalle reti neurali alla biologia e all’ottimizzazione.\",\"Fu tra gli ideatori di APE con Cabibbo, contribuendo all’architettura, al compilatore e agli algoritmi di simulazione. La sua successiva iniziativa per un centro europeo di ricerca indipendente sull’AI è ripresa nel capitolo dedicato all’etica. [143–145]\"],\"refs\":[143,144,145],\"photo\":\"Giorgio Parisi, 2006. Lorenza Parisi / Wikimedia Commons, CC BY-SA 4.0.\"}},\"EN\":{\"cabibbo\":{\"title\":\"Nicola Cabibbo (1935–2010)\",\"sub\":\"Particle physics, public research and supercomputing\",\"bullets\":[\"1963: formulated quark mixing (the Cabibbo angle), a foundation of the later CKM matrix.\",\"Professor at Sapienza; president of INFN and the Pontifical Academy of Sciences.\",\"In 1984 launched APE with Giorgio Parisi and other researchers, connecting physics and computing.\",\"The 2008 Nobel honoured Kobayashi and Maskawa for an extension of the theory; his omission was widely debated.\"],\"take\":\"Nobel-worthy scientific contributions, despite never receiving the prize.\",\"paragraphs\":[\"Nicola Cabibbo, born in Rome in 1935 and deceased in 2010, was a leading Italian theoretical physicist. In 1963 he explained aspects of weak interactions through the mixing now described by the Cabibbo angle, laying the groundwork for the Kobayashi–Maskawa theory and the Standard Model CKM matrix.\",\"He taught at Sapienza and served as president of INFN and the Pontifical Academy of Sciences. Together with Giorgio Parisi and colleagues he initiated APE, demonstrating how numerical simulation and hardware design could advance fundamental research.\",\"Cabibbo was publicly regarded as deserving a physics Nobel. In 2008 the prize went to Kobayashi and Maskawa (alongside Nambu for a separate contribution), prompting debate over Cabibbo’s omission. A particular recent official nomination cannot be confirmed: Nobel nominations remain confidential for 50 years. [140–142]\"],\"refs\":[140,141,142],\"photo\":\"Nicola Cabibbo, Nagoya 2006. Marcella Bona / Wikimedia Commons, CC BY-SA 2.0.\"},\"parisi\":{\"title\":\"Giorgio Parisi (1948–)\",\"sub\":\"2021 Nobel Prize in Physics • From quarks to complex systems\",\"bullets\":[\"Cabibbo’s student at Sapienza; theoretical physicist and INFN research associate.\",\"Studied disordered systems, spin glasses and complex collective phenomena.\",\"2021 Nobel Prize for discoveries about disorder and fluctuations in physical systems.\",\"APE co-founder: architecture, compiler and simulation algorithms.\"],\"take\":\"From computational physics to independent AI research.\",\"paragraphs\":[\"Giorgio Parisi, born in Rome in 1948, graduated from Sapienza in 1970 under Nicola Cabibbo. His contributions span particle physics, statistical mechanics and the understanding of complex systems, notably spin glasses and disordered systems.\",\"In 2021 he received the Nobel Prize in Physics for work on the relationship between disorder and fluctuations in physical systems. His research has implications across disciplines, from neural networks to biology and optimisation.\",\"He co-founded APE with Cabibbo, contributing to the architecture, compiler and simulation algorithms. His later initiative for an independent European AI research centre is discussed in the ethics chapter. [143–145]\"],\"refs\":[143,144,145],\"photo\":\"Giorgio Parisi, 2006. Lorenza Parisi / Wikimedia Commons, CC BY-SA 4.0.\"}}}").items():
+    J[_lang].update(_profiles)
+J['refs'].update(json.loads("{\"140\":[\"INFN — Nicola Cabibbo biography\",\"https://scienzapertutti.infn.it/rubriche/biografie/905-nicola-cabibbo\"],\"141\":[\"INFN — Physics and the Nobel Prize\",\"https://www.infn.it/fisica-da-nobel/\"],\"142\":[\"Nobel Prize — nomination confidentiality\",\"https://www.nobelprize.org/nomination/map1/help.php\"],\"143\":[\"INFN — Giorgio Parisi, Nobel Prize 2021\",\"https://w3.lnf.infn.it/a-giorgio-parisi-il-premio-nobel-per-la-fisica-2021/\"],\"144\":[\"Giorgio Parisi — Biography\",\"https://www.parisigiorgio.it/en/biography/\"],\"145\":[\"A scientific portrait of Giorgio Parisi (2023)\",\"https://doi.org/10.1088/2632-072X/acb8a1\"],\"146\":[\"Marcella Bona — Nicola Cabibbo, CC BY-SA 2.0\",\"https://commons.wikimedia.org/wiki/File:Nicola_Cabibbo.jpg\"],\"147\":[\"Lorenza Parisi — Giorgio Parisi, CC BY-SA 4.0\",\"https://commons.wikimedia.org/wiki/File:Parisi_giorgio.jpg\"],\"148\":[\"Cabibbo and Bonolis, EPJ H 50, 8 (2025), fig. 10; Enzo Marinari, CC BY 4.0\",\"https://doi.org/10.1140/epjh/s13129-025-00099-6\"]}"))
+for _lang in ('IT','EN'):
+    J[_lang]['cabibbo']['refs'].append(146)
+    J[_lang]['parisi']['refs'].append(147)
+    J[_lang]['ape']['refs'].append(148)
+    J[_lang]['ape']['title'] = 'APE: il supercalcolo italiano' if _lang=='IT' else 'APE: Italian supercomputing'
+    J[_lang]['ape']['photo'] = ('Il primo APE e il gruppo di ricerca. Foto: cortesia di Enzo Marinari; Cabibbo e Bonolis, EPJ H (2025), fig. 10, CC BY 4.0.' if _lang=='IT' else 'Early APE and the research team. Photo courtesy of Enzo Marinari; Cabibbo and Bonolis, EPJ H (2025), fig. 10, CC BY 4.0.')
+    J[_lang]['ape']['bullets'][0] = ('1984: Nicola Cabibbo e Giorgio Parisi promuovono APE all’INFN per simulare la cromodinamica quantistica.' if _lang=='IT' else '1984: Nicola Cabibbo and Giorgio Parisi initiate APE at INFN for quantum chromodynamics simulations.')
 INK='19344A'; TEAL='126E75'; PALE='E9F4F4'; MUTED='526773'
 def refs(n,lang):
     label,url=J['refs'][str(n)]
@@ -47,6 +58,25 @@ def photo():
     with Image.open(io.BytesIO(b)) as im:
         im=ImageOps.exif_transpose(im).convert('RGB'); im.thumbnail((1400,1400))
         out=io.BytesIO(); im.save(out,format='JPEG',quality=92); return out.getvalue()
+def history_photo(key):
+    names={'cabibbo':'Nicola_Cabibbo.jpg','parisi':'Parisi_giorgio.jpg'}
+    if key in names:
+        name=names[key]
+        h=hashlib.md5(name.encode()).hexdigest()
+        urls=[f'https://upload.wikimedia.org/wikipedia/commons/{h[0]}/{h[:2]}/{name}',f'https://commons.wikimedia.org/wiki/Special:FilePath/{name}']
+    else:
+        urls=['https://media.springernature.com/lw685/springer-static/image/art%3A10.1140%2Fepjh%2Fs13129-025-00099-6/MediaObjects/13129_2025_99_Fig10_HTML.jpg']
+    err=None
+    for url in urls*2:
+        try:
+            req=urllib.request.Request(url,headers={'User-Agent':'SanRemigioAI/1.0 (educational publication; https://github.com/desalvo/AI)'})
+            with urllib.request.urlopen(req,timeout=40) as r: b=r.read(15*1024*1024+1)
+            if len(b)>15*1024*1024: raise ValueError('Historical photo too large')
+            with Image.open(io.BytesIO(b)) as im: im.verify()
+            return b
+        except Exception as e:
+            err=e; time.sleep(2)
+    raise RuntimeError('Cannot retrieve credited historical photo: '+key) from err
 def txt(slide,x,y,w,h,content,size=18,color=INK,bold=False):
     s=slide.shapes.add_textbox(Inches(x),Inches(y),Inches(w),Inches(h)); tf=s.text_frame
     tf.clear(); tf.word_wrap=True; tf.margin_left=Inches(.04); tf.margin_right=Inches(.04); tf.margin_top=Inches(.02); tf.margin_bottom=Inches(.02)
@@ -61,14 +91,19 @@ def fitpic(slide,b,x,y,w,h):
 def addslide(prs,lang,key,photo_bytes,footer):
     d=J[lang]; a=d[key]; it=lang=='IT'; s=prs.slides.add_slide(prs.slide_layouts[6])
     s.background.fill.solid(); s.background.fill.fore_color.rgb=RGBColor.from_string('FFFFFF')
-    txt(s,.65,.32,11.8,.4,'02 / '+('STORIA' if it else 'HISTORY') if key=='ape' else '04 / '+('ETICA E DIRITTO' if it else 'ETHICS AND LAW'),14,TEAL,True)
+    txt(s,.65,.32,11.8,.4,'02 / '+('STORIA' if it else 'HISTORY') if key in ('ape','cabibbo','parisi') else '04 / '+('ETICA E DIRITTO' if it else 'ETHICS AND LAW'),14,TEAL,True)
     txt(s,.65,.80,12.0,.62,a['title'],30,INK,True)
     txt(s,.65,1.48,12.0,.48,a['sub'],18,MUTED)
     for i,b in enumerate(a['bullets']):
         txt(s,.67,2.13+i*.81,7.40,.77,'•  '+b,17)
-    if key=='pope':
-        fitpic(s,photo_bytes,8.35,2.03,4.27,3.55)
-        txt(s,8.38,5.63,4.22,.45,d['photoCredit'],10,MUTED)
+    if key in ('pope','cabibbo','parisi','ape'):
+        fitpic(s,photo_bytes,8.35,2.03,4.27,3.25 if key=='ape' else 3.55)
+        credit=d['photoCredit'] if key=='pope' else a['photo']
+        r=txt(s,8.38,5.35 if key=='ape' else 5.63,4.22,.66,credit,10,MUTED)
+        if key!='pope':
+            r.hyperlink.address={'cabibbo':'https://creativecommons.org/licenses/by-sa/2.0/','parisi':'https://creativecommons.org/licenses/by-sa/4.0/','ape':'https://creativecommons.org/licenses/by/4.0/'}[key]
+        if key=='ape':
+            txt(s,8.38,6.03,4.22,.32,'APE → APE100 → APEmille → apeNEXT',11,TEAL,True)
     else:
         for i,(label,desc) in enumerate(a['flow']):
             y=2.10+i*1.13
@@ -81,8 +116,8 @@ def addslide(prs,lang,key,photo_bytes,footer):
     rr=list(a['refs'])+([139] if key=='pope' else [])
     for i,n in enumerate(rr):
         label,url=refs(n,lang)
-        short=({132:'Enciclica integrale' if it else 'Full encyclical',133:'Promulgazione' if it else 'Promulgation',134:'Manifesto e petizione' if it else 'Manifesto and petition',135:'Università di Bologna' if it else 'University of Bologna',136:'Storia INFN' if it else 'INFN history',137:'APE Lab / HBP',138:'APE Lab / EBRAINS',139:'Foto / Photo CC0'})[n]
-        r=txt(s,.68+i*4.12,6.45,3.95,.32,short,13,TEAL); r.hyperlink.address=url
+        short=({132:'Enciclica integrale' if it else 'Full encyclical',133:'Promulgazione' if it else 'Promulgation',134:'Manifesto e petizione' if it else 'Manifesto and petition',135:'Università di Bologna' if it else 'University of Bologna',136:'Storia INFN' if it else 'INFN history',137:'APE Lab / HBP',138:'APE Lab / EBRAINS',139:'Foto / Photo CC0',140:'INFN / Cabibbo',141:'Nobel 2008',142:'Nobel nominations',143:'INFN / Nobel 2021',144:'Biografia / Biography',145:'Scientific portrait',146:'Foto / Photo CC BY-SA',147:'Foto / Photo CC BY-SA',148:'Foto APE / APE photo'}).get(n,label)
+        r=txt(s,.68+i*(12.0/len(rr)),6.45,12.0/len(rr)-.13,.32,short,11 if len(rr)>3 else 13,TEAL); r.hyperlink.address=url
     txt(s,.65,7.02,12,.26,footer,10,MUTED)
     txt(s,12.45,7.02,.52,.25,'0',10,MUTED)
     s.notes_slide.notes_text_frame.text='\n\n'.join(a['paragraphs'])+'\n\n'+'\n'.join(f'{refs(n,lang)[0]} — {refs(n,lang)[1]}' for n in rr)
@@ -99,8 +134,8 @@ def slides(path,lang,b):
         m=[i for i,s in enumerate(prs.slides) if i >= 2 and title in slide_text(s)]
         if len(m)!=1: raise ValueError('Slide anchor: '+title+' '+str(m))
         return m[0]
-    for key,anchor in [('ape',d['history']),('pope',d['chapter5']),('manifesto',d['chapter5'])]:
-        idx=find(anchor); addslide(prs,lang,key,b,footer)
+    for key,anchor in [('cabibbo',d['history']),('parisi',d['history']),('ape',d['history']),('pope',d['chapter5']),('manifesto',d['chapter5'])]:
+        idx=find(anchor); addslide(prs,lang,key,b.get(key,b['pope']),footer)
         lst=prs.slides._sldIdLst; sid=lst[-1]; lst.remove(sid); lst.insert(idx,sid)
     for i,s in enumerate(prs.slides,1):
         nums=[sh for sh in s.shapes if sh.has_text_frame and re.fullmatch(r'\d+',sh.text.strip()) and sh.top>Inches(6.8) and sh.left>Inches(11.9)]
@@ -123,17 +158,19 @@ def word(path,lang,b):
         ps=[p for p in doc.paragraphs if p.text==title and p.style.name.startswith('Heading')]
         if len(ps)!=1: raise ValueError('Word anchor: '+title)
         return ps[0]
-    for key,title in [('ape',d['history']),('pope',d['ethics']),('manifesto',d['ethics'])]:
+    for key,title in [('cabibbo',d['history']),('parisi',d['history']),('ape',d['history']),('pope',d['ethics']),('manifesto',d['ethics'])]:
         a=d[key]; p=anchor(title)
         p.insert_paragraph_before(a['title'],'Heading 2')
         p.insert_paragraph_before(a['sub'])
         for i,v in enumerate(a['paragraphs']):
             p.insert_paragraph_before(v)
-            if i==0 and key=='pope':
+            if i==0 and key in ('pope','cabibbo','parisi','ape'):
                 pp=p.insert_paragraph_before(); pp.alignment=WD_ALIGN_PARAGRAPH.CENTER
-                pp.add_run().add_picture(io.BytesIO(b),height=DI(2.15))
-                cap=p.insert_paragraph_before(d['photoCredit'],'Caption'); cap.alignment=WD_ALIGN_PARAGRAPH.CENTER
-        if key!='pope':
+                pp.add_run().add_picture(io.BytesIO(b[key]),height=DI(2.15))
+                cap=p.insert_paragraph_before(d['photoCredit'] if key=='pope' else a['photo'],'Caption'); cap.alignment=WD_ALIGN_PARAGRAPH.CENTER
+                if key!='pope':
+                    cap.add_run(' · '); hyperlink(cap,'CC',{'cabibbo':'https://creativecommons.org/licenses/by-sa/2.0/','parisi':'https://creativecommons.org/licenses/by-sa/4.0/','ape':'https://creativecommons.org/licenses/by/4.0/'}[key])
+        if 'flow' in a:
             table=doc.add_table(rows=0,cols=2); table.style='Table Grid'
             for label,desc in a['flow']:
                 c=table.add_row().cells; c[0].text=label; c[1].text=desc
@@ -144,32 +181,41 @@ def word(path,lang,b):
             if i: q.add_run(' · ')
             label,url=refs(n,lang); hyperlink(q,label,url)
     p=anchor(d['bio'])
-    for n in range(132,140):
+    for n in range(132,149):
         q=p.insert_paragraph_before(style='Reference'); label,url=refs(n,lang)
         q.add_run(f'[{n}] {label} — '); hyperlink(q,url,url)
     doc.save(path)
 def html(path,lang,b):
     d=J[lang]; s=path.read_text(encoding='utf-8')
-    for key,title in [('ape',d['history']),('pope',d['ethics']),('manifesto',d['ethics'])]:
+    for key,title in [('cabibbo',d['history']),('parisi',d['history']),('ape',d['history']),('pope',d['ethics']),('manifesto',d['ethics'])]:
         a=d[key]; block=f'<h3 id="new-{key}">{escape(a["title"])}</h3><p class="subtitle">{escape(a["sub"])}</p>'
         for i,v in enumerate(a['paragraphs']):
             block+='<p>'+escape(v)+'</p>'
-            if i==0 and key=='pope':
-                block+='<figure><img alt="Leo XIV" style="max-height:300px;width:auto" src="data:image/jpeg;base64,'+base64.b64encode(b).decode()+'"><figcaption>'+escape(d['photoCredit'])+'</figcaption></figure>'
-        if key!='pope':
+            if i==0 and key in ('pope','cabibbo','parisi','ape'):
+                credit=d['photoCredit'] if key=='pope' else a['photo']
+                license_url={'pope':'https://creativecommons.org/publicdomain/zero/1.0/','cabibbo':'https://creativecommons.org/licenses/by-sa/2.0/','parisi':'https://creativecommons.org/licenses/by-sa/4.0/','ape':'https://creativecommons.org/licenses/by/4.0/'}[key]
+                block+='<figure><img alt="'+escape(a['title'],quote=True)+'" style="max-height:300px;width:auto" src="data:image/jpeg;base64,'+base64.b64encode(b[key]).decode()+'"><figcaption>'+escape(credit)+' · <a href="'+license_url+'">CC</a></figcaption></figure>'
+        if 'flow' in a:
             block+='<table><tbody>'+''.join('<tr><th scope="row">'+escape(x)+'</th><td>'+escape(y)+'</td></tr>' for x,y in a['flow'])+'</tbody></table>'
         block+='<p class="reference">'+escape(d['sourceLabel'])+': '+ ' · '.join('<a href="'+escape(refs(n,lang)[1],quote=True)+'">'+escape(refs(n,lang)[0])+'</a>' for n in a['refs']+([139] if key=='pope' else []))+'</p>'
         pattern=r'<h[23]\b[^>]*>'+re.escape(escape(title)) +r'</h[23]>'
         s,count=re.subn(pattern,lambda m:block+m[0],s)
         if count!=1: raise ValueError('HTML anchor: '+title)
-    block=''.join(f'<p class="reference">[{n}] {escape(refs(n,lang)[0])} — <a href="{escape(refs(n,lang)[1],quote=True)}">{escape(refs(n,lang)[1])}</a></p>' for n in range(132,140))
+    block=''.join(f'<p class="reference">[{n}] {escape(refs(n,lang)[0])} — <a href="{escape(refs(n,lang)[1],quote=True)}">{escape(refs(n,lang)[1])}</a></p>' for n in range(132,149))
     s,count=re.subn(r'<h2\b[^>]*>'+re.escape(escape(d['bio']))+r'</h2>',lambda m:block+m[0],s)
     if count!=1: raise ValueError('HTML biography anchor')
     path.write_text(s,encoding='utf-8')
 def apply(out):
-    b=photo()
+    b={'pope':photo()}
+    b.update({key:history_photo(key) for key in ('cabibbo','parisi','ape')})
     for lang in ('IT','EN'):
         slides(out/f'San_Remigio_AI_{lang}.pptx',lang,b)
         word(out/f'San_Remigio_AI_Articolo_{lang}.docx',lang,b)
         html(out/f'San_Remigio_AI_Articolo_{lang}.html',lang,b)
-    print('History and ethics: three new slides per language; articles and references updated.')
+    handoff=out/'HANDOFF.md'
+    if handoff.exists():
+        t=handoff.read_text(encoding='utf-8')
+        marker='## APE historical portraits and documentary photograph'
+        if marker not in t:
+            handoff.write_text(t+'\n\n'+marker+'\n\nFive new slides relative to the 136-slide base (141 total; 65 main, 76 appendix/end matter). Dedicated Cabibbo and Parisi profiles, credited portraits, and early APE documentary photograph. References 140–148; photo licences are individual, not a blanket licence. APE historical material is also added to both manuscripts and HTML. Nobel 2008 omission is distinguished from confidential official nominations. The 50-minute target is retained by concise narration.\n',encoding='utf-8')
+    print('History and ethics: five new slides per language; articles and references updated.')
