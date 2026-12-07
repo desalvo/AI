@@ -1,0 +1,35 @@
+name: Build and publish San Remigio documents
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['sources/**', 'tools/build.py', '.github/workflows/build.yml']
+permissions:
+  contents: write
+concurrency:
+  group: san-remigio-publication
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install rendering tools
+        run: sudo apt-get update && sudo apt-get install -y libreoffice-writer libreoffice-impress fonts-dejavu fonts-liberation fonts-crosextra-carlito fonts-crosextra-caladea poppler-utils
+      - name: Rebuild bilingual documents
+        run: python3 tools/build.py
+      - name: Verify PDFs
+        run: |
+          set -e
+          for file in San_Remigio/*.pdf; do pdfinfo "$file" | grep '^Pages:'; done
+      - name: Publish stable filenames
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add San_Remigio/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Rebuild bilingual San Remigio publications'
+            git push origin HEAD:main
+          fi
