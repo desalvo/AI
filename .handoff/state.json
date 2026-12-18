@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "repository": "desalvo/AI",
+  "work_branch": "main",
+  "baseline_source_commit": "0cf6e4cf13f652cac135ddba0d6ef5036f9647b8",
+  "status": "active",
+  "updated_at": "2026-12-18",
+  "last_agent": "ChatGPT",
+  "summary": "Bilingual San Remigio publication r13; article/deck source and evidence in repository.",
+  "progress_percent": null,
+  "progress_basis": "No software RC percentage; use publication quality criteria.",
+  "ci_status": "Not re-run by protocol-only migration; inspect exact source and current run(s).",
+  "evidence": [
+    "https://github.com/desalvo/AI/commit/0cf6e4cf13f652cac135ddba0d6ef5036f9647b8"
+  ],
+  "detail_paths": [
+    "San_Remigio/HANDOFF.md",
+    "README.md",
+    "README_IT.md"
+  ],
+  "library_backup_filename": "AI-HANDOFF-GitHub.md"
+}
